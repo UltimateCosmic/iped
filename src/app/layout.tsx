@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "IPED - Instituto Peruano de Enfermedades Digestivas",
   description: "Centro médico especializado en Gastroenterología en Lima. Endoscopía, colonoscopía, balón gástrico y tratamientos digestivos avanzados.",
   keywords: "gastroenterología, Lima, endoscopía, colonoscopía, balón gástrico, enfermedades digestivas, IPED",
+  icons: {
+    icon: '/favicon.svg',
+  },
   openGraph: {
     title: "IPED - Instituto Peruano de Enfermedades Digestivas",
     description: "Centro médico especializado en Gastroenterología en Lima",
@@ -29,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={inter.variable}>
-      <body className="antialiased">
+      <body className={`${inter.className} antialiased`}>
         <Navbar />
         <main className="min-h-screen pt-20">
           {children}

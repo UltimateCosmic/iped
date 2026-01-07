@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 
 const navigation = {
@@ -34,7 +35,13 @@ export default function Footer() {
           {/* Columna 1: Logo e Institucional */}
           <div>
             <div className="mb-4">
-              <div className="text-2xl font-bold text-white mb-2">IPED</div>
+              <Image
+                src="/iped-long-neutral.svg"
+                alt="IPED - Instituto Peruano de Enfermedades Digestivas"
+                width={120}
+                height={40}
+                className="h-8 w-auto mb-3"
+              />
               <p className="text-sm text-gray-400">
                 Instituto Peruano de Enfermedades Digestivas
               </p>

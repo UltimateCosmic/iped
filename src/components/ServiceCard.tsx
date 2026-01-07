@@ -45,7 +45,7 @@ export default function ServiceCard({ title, description, image, icon }: Service
         
         <Link
           href="/servicios"
-          className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:gap-3 transition-all duration-200"
+          className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:gap-3 transition-all duration-200 cursor-pointer"
         >
           Ver detalles
           <ArrowRight className="w-4 h-4" />

@@ -11,69 +11,106 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative bg-white overflow-hidden">
+        {/* Imagen de fondo */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/hero-consultorio-2.png"
+            alt="Consultorio IPED"
+            fill
+            className="object-cover"
+            priority
+            quality={100}
+          />
+          {/* Overlay con gradiente profesional */}
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-0 items-center min-h-[calc(100vh-5rem)]">
-            {/* Contenido */}
+            {/* Contenido izquierda */}
             <div className="px-6 py-16 lg:py-24 lg:px-12">
               <div className="max-w-xl">
-                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                  Especialistas en Gastroenterología en Lima
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 bg-blue-50 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+                  <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                  Centro especializado en Lima
+                </div>
+
+                <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                  Especialistas en
+                  <span className="block text-primary mt-2">Gastroenterología</span>
                 </h1>
+
                 <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                  Atención médica especializada en enfermedades digestivas con
-                  tecnología moderna y un equipo de gastroenterólogos con amplia
-                  experiencia clínica.
+                  Más de 15 años brindando atención médica especializada en enfermedades digestivas. 
+                  Equipo médico certificado y tecnología de vanguardia.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <div className="flex flex-col sm:flex-row gap-4 mb-10">
                   <WhatsAppButton
                     variant="primary"
                     message="Hola, quisiera agendar una consulta de gastroenterología"
                   />
                   <Link
                     href="#servicios"
-                    className="inline-flex items-center justify-center px-6 py-3 border-2 border-gray-300 text-gray-700 font-medium rounded-md hover:border-primary hover:text-primary transition-all duration-200"
+                    className="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white font-medium rounded-md hover:bg-gray-800 transition-all duration-200 cursor-pointer"
                   >
-                    Ver servicios
+                    Nuestros servicios
                   </Link>
                 </div>
 
-                {/* Datos de confianza */}
-                <div className="grid grid-cols-3 gap-6 pt-6 border-t border-gray-200">
-                  <div>
-                    <div className="text-2xl font-bold text-primary mb-1">15+</div>
-                    <div className="text-sm text-gray-600">
-                      Años de experiencia
-                    </div>
+                {/* Stats mejoradas */}
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="border-l-4 border-primary pl-4">
+                    <div className="text-3xl font-bold text-gray-900 mb-1">15+</div>
+                    <div className="text-sm text-gray-600">Años de experiencia</div>
                   </div>
-                  <div>
-                    <div className="text-2xl font-bold text-primary mb-1">500m²</div>
-                    <div className="text-sm text-gray-600">
-                      Instalaciones modernas
-                    </div>
+                  <div className="border-l-4 border-primary pl-4">
+                    <div className="text-3xl font-bold text-gray-900 mb-1">500m²</div>
+                    <div className="text-sm text-gray-600">Instalaciones</div>
                   </div>
-                  <div>
-                    <div className="text-2xl font-bold text-primary mb-1">5,000+</div>
-                    <div className="text-sm text-gray-600">
-                      Pacientes atendidos
-                    </div>
+                  <div className="border-l-4 border-primary pl-4">
+                    <div className="text-3xl font-bold text-gray-900 mb-1">5K+</div>
+                    <div className="text-sm text-gray-600">Pacientes</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Imagen */}
-            <div className="relative h-[400px] lg:h-[calc(100vh-5rem)] bg-gray-100">
-              <Image
-                src="/images/consultorio.jpeg"
-                alt="Consultorio médico IPED"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent lg:hidden"></div>
+            {/* Imagen del doctor con animación */}
+            <div className="relative h-[500px] lg:h-[calc(100vh-5rem)] flex items-end justify-center lg:justify-end">
+              <div className="relative w-full max-w-md lg:max-w-lg h-full">
+                {/* Círculo decorativo animado */}
+                <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+                
+                {/* Imagen del doctor */}
+                <div className="relative h-full flex items-end justify-center animate-float mt-5">
+                  <Image
+                    src="/images/hero-doc.png"
+                    alt="Doctor especialista IPED"
+                    width={600}
+                    height={800}
+                    className="object-contain object-bottom h-[95%] w-auto"
+                    priority
+                  />
+                </div>
+
+                {/* Card flotante de credenciales */}
+                <div className="absolute bottom-20 right-4 lg:right-12 bg-white rounded-xl shadow-xl p-4 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-500">Médicos certificados</p>
+                      <p className="text-sm font-bold text-gray-900">CMP Verificado</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -87,8 +124,7 @@ export default function Home() {
               Lo que dicen nuestros pacientes
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Reseñas de Google verificadas. La opinión de nuestros pacientes es
-              lo más importante para nosotros.
+              Opiniones reales de pacientes que confiaron en nuestros especialistas
             </p>
           </div>
 
@@ -102,12 +138,6 @@ export default function Home() {
                 date={testimonial.date}
               />
             ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <p className="text-sm text-gray-500">
-              Calificación promedio: 4.9/5 basado en más de 120 reseñas
-            </p>
           </div>
         </div>
       </section>
@@ -253,7 +283,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link
               href="/servicios"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary font-medium rounded-md hover:bg-primary hover:text-white transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary font-medium rounded-md hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer"
             >
               Ver todos los servicios
             </Link>
@@ -289,7 +319,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link
               href="/staff-medico"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary font-medium rounded-md hover:bg-primary hover:text-white transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary font-medium rounded-md hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer"
             >
               Conocer a todo el equipo médico
             </Link>

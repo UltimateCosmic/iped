@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import WhatsAppButton from './WhatsAppButton';
 
 const navigation = [
@@ -49,7 +50,14 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <div className="flex items-center">
-              <div className="text-2xl font-bold text-primary">IPED</div>
+              <Image
+                src="/iped-long.svg"
+                alt="IPED - Instituto Peruano de Enfermedades Digestivas"
+                width={120}
+                height={40}
+                className="h-10 w-auto"
+                priority
+              />
             </div>
           </Link>
 
@@ -78,7 +86,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-md text-gray-700 hover:text-primary hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+            className="lg:hidden p-2 rounded-md text-gray-700 hover:text-primary hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary cursor-pointer"
             aria-expanded="false"
           >
             <span className="sr-only">Abrir menú</span>

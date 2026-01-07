@@ -29,7 +29,7 @@ export default function DoctorCard({ name, role, specialty, image, slug }: Docto
         
         <Link
           href={`/staff-medico/${slug}`}
-          className="inline-block w-full text-center px-4 py-2 border-2 border-gray-300 text-gray-700 font-medium rounded-md hover:border-primary hover:text-primary transition-all duration-200"
+          className="inline-block w-full text-center px-4 py-2 border-2 border-gray-300 text-gray-700 font-medium rounded-md hover:border-primary hover:text-primary transition-all duration-200 cursor-pointer"
         >
           Ver perfil completo
         </Link>
