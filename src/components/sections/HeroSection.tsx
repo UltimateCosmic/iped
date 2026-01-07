@@ -16,7 +16,7 @@ export default function HeroSection() {
           quality={100}
         />
         {/* Overlay con gradiente profesional */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -31,13 +31,27 @@ export default function HeroSection() {
               </div>
 
               <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Especialistas en
-                <span className="block text-primary mt-2">Gastroenterología</span>
+                <span className="flex items-center gap-4 flex-nowrap">
+                  <Image
+                    src="/icon.svg"
+                    alt="Ícono estómago"
+                    width={32}
+                    height={32}
+                    className="w-32 h-32 flex-shrink-0"
+                  />
+                  <span className="leading-tight min-w-0">
+                    <span className="inline-block whitespace-nowrap">Especialistas en</span>
+                    <span className="block text-primary mt-1 lg:mt-2">
+                      Gastroenterología
+                    </span>
+                  </span>
+                </span>
               </h1>
 
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Más de 15 años brindando atención médica especializada en enfermedades digestivas. 
-                Equipo médico certificado y tecnología de vanguardia.
+                Más de 15 años brindando atención médica especializada en
+                enfermedades digestivas. Equipo médico certificado y tecnología de
+                vanguardia.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -76,7 +90,7 @@ export default function HeroSection() {
             <div className="relative w-full max-w-md lg:max-w-lg h-full">
               {/* Círculo decorativo animado */}
               <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-              
+
               {/* Imagen del doctor */}
               <div className="relative h-full flex items-end justify-center animate-float mt-5">
                 <Image
@@ -90,7 +104,10 @@ export default function HeroSection() {
               </div>
 
               {/* Card flotante de credenciales */}
-              <div className="absolute bottom-20 right-4 lg:right-12 bg-white rounded-xl shadow-xl p-4 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+              <div
+                className="absolute bottom-20 right-4 lg:right-12 bg-white rounded-xl shadow-xl p-4 animate-fade-in-up"
+                style={{ animationDelay: '0.5s' }}
+              >
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden">
                     <Image
@@ -102,8 +119,15 @@ export default function HeroSection() {
                     />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Médicos certificados</p>
-                    <p className="text-sm font-bold text-gray-900">CMP Verificado</p>
+                    <p className="text-sm font-bold text-gray-900">
+                      Dr. Luis Enrique Lavado
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Médico Gastroenterólogo
+                    </p>
+                    <p className="text-xs text-primary font-medium">
+                      CMP Verificado
+                    </p>
                   </div>
                 </div>
               </div>

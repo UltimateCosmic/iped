@@ -73,7 +73,10 @@ export default function DoctorsCarousel({ doctors }: DoctorsCarouselProps) {
           </button>
 
           {/* Contenedor del carrusel */}
-          <div className="-mx-6 lg:mx-0">
+          <div className="-mx-6 lg:mx-0 relative">
+            {/* Fade gradient a la derecha para indicar más contenido */}
+            <div className="hidden lg:block absolute right-0 top-0 bottom-4 w-32 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none z-10"></div>
+            
             <div 
               id="doctors-carousel"
               className="flex gap-6 overflow-x-auto pb-4 px-6 lg:px-0 snap-x snap-mandatory scrollbar-hide scroll-smooth"

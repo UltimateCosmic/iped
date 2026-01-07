@@ -61,7 +61,7 @@ export default function ServicesSection() {
         {/* Grid de servicios estándar */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Consulta Gastroenterología */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="bg-white border border-gray-200 rounded-lg p-6 transition-colors">
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
                 <GiStomach className="w-7 h-7 text-primary" />
@@ -79,7 +79,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Gastropediatría */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="bg-white border border-gray-200 rounded-lg p-6 transition-colors">
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
                 <GiBabyBottle className="w-6 h-6 text-primary" />
@@ -97,7 +97,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Colonoscopía */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="bg-white border border-gray-200 rounded-lg p-6 transition-colors">
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
                 <MdLocalHospital className="w-6 h-6 text-primary" />
@@ -115,7 +115,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Test de SIBO */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="bg-white border border-gray-200 rounded-lg p-6 transition-colors">
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
                 <MdOutlineScience className="w-6 h-6 text-primary" />

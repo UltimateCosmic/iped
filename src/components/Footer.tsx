@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { contactInfo } from '@/lib/data/home';
 
 const navigation = {
   institucional: [
@@ -14,11 +15,6 @@ const navigation = {
     { name: 'Endoscopía Digestiva', href: '/servicios#endoscopia' },
     { name: 'Colonoscopía', href: '/servicios#colonoscopia' },
     { name: 'Balón Gástrico', href: '/servicios#balon' },
-  ],
-  contacto: [
-    { icon: Phone, label: '(01) 234-5678', href: 'tel:+5112345678' },
-    { icon: Mail, label: 'contacto@iped.pe', href: 'mailto:contacto@iped.pe' },
-    { icon: MapPin, label: 'Lima, Perú', href: '#' },
   ],
   social: [
     { icon: Facebook, label: 'Facebook', href: '#' },
@@ -80,16 +76,24 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold text-sm mb-4">Contacto</h3>
             <div className="space-y-3">
-              {navigation.contacto.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-start gap-3 text-sm hover:text-white transition-colors duration-200 group"
-                >
-                  <item.icon className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary group-hover:text-white transition-colors" />
-                  <span>{item.label}</span>
-                </a>
-              ))}
+              <a
+                href={`tel:${contactInfo.phone}`}
+                className="flex items-start gap-3 text-sm hover:text-white transition-colors duration-200 group"
+              >
+                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary group-hover:text-white transition-colors" />
+                <span>{contactInfo.phone}</span>
+              </a>
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="flex items-start gap-3 text-sm hover:text-white transition-colors duration-200 group"
+              >
+                <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary group-hover:text-white transition-colors" />
+                <span>{contactInfo.email}</span>
+              </a>
+              <div className="flex items-start gap-3 text-sm">
+                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
+                <span>{contactInfo.address}</span>
+              </div>
             </div>
           </div>
 

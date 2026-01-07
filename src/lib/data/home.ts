@@ -222,6 +222,7 @@ export const doctors: Array<{
 export const contactInfo = {
   address: 'Av. República de Panamá 1234, Miraflores, Lima',
   phone: '+51 1 234 5678',
+  email: 'contacto@iped.pe',
   // Usa la variable de entorno si está disponible, de lo contrario un número de ejemplo
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+51987654321',
 };

@@ -27,7 +27,11 @@ export default function WhatsAppButton({
 
   const isDisabled = !whatsappNumber;
 
-  const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+  // Hacer que por defecto los botones WhatsApp sean full width en móviles y auto en pantallas >= sm
+  const baseStyles =
+    variant === 'icon'
+      ? 'inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
+      : 'w-full sm:w-auto inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
 
   const variantStyles = {
     primary: 'bg-[#25D366] text-white hover:bg-[#20BA5A] focus:ring-[#25D366] px-6 py-3 rounded-md shadow-sm hover:shadow-md',

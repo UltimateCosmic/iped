@@ -42,13 +42,13 @@ export default function DoctorCard({ name, role, specialty, education, subspecia
   const doctorPng = doctorImageMap[name] || '/doctores/doc1.png';
   const universityLogo = getUniversityLogo(education);
 
-  // Gradientes sutiles con colores diferentes para cada doctor
+  // Gradientes más intensos y visibles para cada doctor
   const gradientColors = [
-    'from-blue-50 via-white to-blue-100',      // Azul suave
-    'from-purple-50 via-white to-purple-100',  // Púrpura suave
-    'from-teal-50 via-white to-teal-100',      // Verde azulado
-    'from-pink-50 via-white to-pink-100',      // Rosa suave
-    'from-amber-50 via-white to-amber-100',    // Ámbar suave
+    'from-blue-100 via-blue-50 to-white',         // Azul más visible
+    'from-purple-100 via-purple-50 to-white',     // Púrpura más visible
+    'from-teal-100 via-teal-50 to-white',         // Verde azulado más visible
+    'from-pink-100 via-pink-50 to-white',         // Rosa más visible
+    'from-amber-100 via-amber-50 to-white',       // Ámbar más visible
   ];
 
   const gradientClass = gradientColors[colorIndex % gradientColors.length];

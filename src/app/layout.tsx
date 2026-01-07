@@ -34,7 +34,7 @@ export default function RootLayout({
     <html lang="es" className={inter.variable}>
       <body className={`${inter.className} antialiased`}>
         <Navbar />
-        <main className="min-h-screen pt-20">
+        <main className="min-h-screen pt-[120px]">
           {children}
         </main>
         <Footer />
