@@ -1,38 +1,116 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import WhatsAppButton from './WhatsAppButton';
+import { FaWhatsapp } from 'react-icons/fa';
 
 interface DoctorCardProps {
   name: string;
   role: string;
   specialty: string;
+  education: string;
+  subspecialty: string;
+  cpm: string;
+  rne: string;
   image: string;
   slug: string;
+  gender: 'male' | 'female';
 }
 
-export default function DoctorCard({ name, role, specialty, image, slug }: DoctorCardProps) {
+export default function DoctorCard({ name, role, specialty, education, subspecialty, cpm, rne }: DoctorCardProps) {
+  // Mapeo de doctores a sus imágenes PNG
+  const doctorImageMap: { [key: string]: string } = {
+    'Dr. Luis Enrique Lavado': '/doctores/doc1.png',
+    'Dr. Jorge Martínez': '/doctores/doc2.png',
+    'Dr. Carlos Rodríguez': '/doctores/doc3.png',
+    'Dra. Patricia Salazar': '/doctores/doc4.png',
+    'Dra. Andrea Flores': '/doctores/doc5.png',
+  };
+
+  // Mapeo de universidades a sus logos
+  const getUniversityLogo = (educationText: string) => {
+    if (educationText.includes('San Marcos') || educationText.includes('Nacional Mayor')) {
+      return '/universidades/unmsm.png';
+    }
+    if (educationText.includes('Cayetano') || educationText.includes('Heredia')) {
+      return '/universidades/upch.png';
+    }
+    return '/universidades/default.png';
+  };
+
+  const doctorPng = doctorImageMap[name] || '/doctores/doc1.png';
+  const universityLogo = getUniversityLogo(education);
+
   return (
-    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-200">
-      <div className="relative h-80 bg-gray-100">
-        <Image
-          src={image}
-          alt={name}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
+    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-200 flex flex-col flex-shrink-0 w-[340px]">
+      {/* Header con gradiente y foto del doctor */}
+      <div className="relative h-80 bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-hidden">
+        <div className="absolute inset-0 flex items-end justify-center">
+          <Image
+            src={doctorPng}
+            alt={name}
+            width={280}
+            height={320}
+            className="object-contain object-bottom"
+          />
+        </div>
       </div>
       
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900 mb-1">{name}</h3>
-        <p className="text-primary font-medium mb-3">{role}</p>
-        <p className="text-gray-600 text-sm mb-4 leading-relaxed">{specialty}</p>
+      <div className="p-6 flex flex-col flex-1">
+        {/* Nombre con logo de universidad a la izquierda */}
+        <div className="flex items-center gap-3 mb-2">
+          <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center px-1">
+            <Image
+              src={universityLogo}
+              alt="Universidad"
+              width={32}
+              height={32}
+              className="object-contain"
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="text-lg font-bold text-gray-900 leading-tight">{name}</h3>
+          </div>
+        </div>
         
-        <Link
-          href={`/staff-medico/${slug}`}
-          className="inline-block w-full text-center px-4 py-2 border-2 border-gray-300 text-gray-700 font-medium rounded-md hover:border-primary hover:text-primary transition-all duration-200 cursor-pointer"
+        <p className="text-primary font-semibold text-sm mb-2">{role}</p>
+        
+        {/* CPM y RNE */}
+        <div className="flex items-center gap-3 mb-4 text-xs text-gray-600 font-medium">
+          <span>CPM: {cpm}</span>
+          <span className="text-gray-300">|</span>
+          <span>RNE: {rne}</span>
+        </div>
+        
+        <ul className="space-y-2.5 mb-6 text-sm flex-1">
+          <li className="flex items-start gap-2.5">
+            <span className="flex-shrink-0 w-1.5 h-1.5 bg-primary rounded-full mt-1.5"></span>
+            <span className="text-gray-700 leading-relaxed">
+              <span className="font-medium text-gray-900">Especialidad:</span> {specialty}
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="flex-shrink-0 w-1.5 h-1.5 bg-primary rounded-full mt-1.5"></span>
+            <span className="text-gray-700 leading-relaxed">
+              <span className="font-medium text-gray-900">Egresado de:</span> {education}
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="flex-shrink-0 w-1.5 h-1.5 bg-primary rounded-full mt-1.5"></span>
+            <span className="text-gray-700 leading-relaxed">
+              <span className="font-medium text-gray-900">Subespecialidad:</span> {subspecialty}
+            </span>
+          </li>
+        </ul>
+        
+        <WhatsAppButton
+          variant="primary"
+          message={`Hola, quisiera agendar una consulta con ${name}`}
+          className="w-full !justify-center"
         >
-          Ver perfil completo
-        </Link>
+          <>
+            <FaWhatsapp className="w-5 h-5" />
+            <span>Reservar cita</span>
+          </>
+        </WhatsAppButton>
       </div>
     </div>
   );

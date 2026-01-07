@@ -1,4 +1,4 @@
-// Testimonios reales y creíbles
+﻿// Testimonios reales y creíbles
 export const testimonials = [
   {
     id: 1,
@@ -58,7 +58,6 @@ export const testimonials = [
   }
 ];
 
-// Datos institucionales
 export const institutionalData = {
   title: "Somos una clínica especializada en Gastroenterología en Lima",
   description: "Centro líder en Gastroenterología en Lima, con más de 500 m² dedicados a tu salud digestiva.",
@@ -82,7 +81,6 @@ export const institutionalData = {
   ]
 };
 
-// Acreditaciones
 export const accreditations = [
   { id: 1, name: "Colegio Médico del Perú" },
   { id: 2, name: "Sociedad Peruana de Gastroenterología" },
@@ -91,7 +89,6 @@ export const accreditations = [
   { id: 5, name: "American Gastroenterological Association" }
 ];
 
-// Servicios
 export const services = [
   {
     id: 1,
@@ -137,30 +134,70 @@ export const services = [
   }
 ];
 
-// Médicos
 export const doctors = [
   {
     id: 1,
-    name: "Dr. Ricardo Valenzuela",
+    name: "Dr. Luis Enrique Lavado",
     role: "Médico Gastroenterólogo",
-    specialty: "Especialista en gastroenterología clínica, diagnóstica y terapéutica y endoscopía digestiva",
+    specialty: "Gastroenterología clínica, diagnóstica y terapéutica",
+    education: "Universidad Nacional Mayor de San Marcos",
+    subspecialty: "Endoscopía digestiva avanzada",
+    cpm: "60902",
+    rne: "38393",
     image: "/images/medico-pose-1.jpeg",
-    slug: "ricardo-valenzuela"
+    slug: "luis-enrique-lavado",
+    gender: "male" as const
   },
   {
     id: 2,
-    name: "Dra. María Elena Soto",
-    role: "Médica Gastroenteróloga",
-    specialty: "Especialista en enfermedades funcionales digestivas y trastornos de motilidad",
+    name: "Dr. Jorge Martínez",
+    role: "Médico Gastroenterólogo",
+    specialty: "Hepatología y enfermedades del hígado",
+    education: "Universidad Peruana Cayetano Heredia",
+    subspecialty: "Trasplante hepático y cirrosis",
+    cpm: "58743",
+    rne: "36201",
     image: "/images/medico-pose-2.jpeg",
-    slug: "maria-elena-soto"
+    slug: "jorge-martinez",
+    gender: "male" as const
   },
   {
     id: 3,
-    name: "Dr. Luis Fernández Roca",
+    name: "Dr. Carlos Rodríguez",
     role: "Médico Gastroenterólogo",
-    specialty: "Especialista en endoscopía terapéutica avanzada y enfermedades hepatobiliares",
+    specialty: "Endoscopía terapéutica avanzada",
+    education: "Universidad Nacional Mayor de San Marcos",
+    subspecialty: "Enfermedades hepatobiliares y CPRE",
+    cpm: "62105",
+    rne: "39847",
     image: "/images/medico-pose-3.jpeg",
-    slug: "luis-fernandez-roca"
+    slug: "carlos-rodriguez",
+    gender: "male" as const
+  },
+  {
+    id: 4,
+    name: "Dra. Patricia Salazar",
+    role: "Médica Gastroenteróloga",
+    specialty: "Enfermedades funcionales digestivas",
+    education: "Universidad Peruana Cayetano Heredia",
+    subspecialty: "Trastornos de motilidad gastrointestinal",
+    cpm: "59821",
+    rne: "37654",
+    image: "/images/medico-pose-2.jpeg",
+    slug: "patricia-salazar",
+    gender: "female" as const
+  },
+  {
+    id: 5,
+    name: "Dra. Andrea Flores",
+    role: "Médica Gastropediatra",
+    specialty: "Gastropediatría y nutrición infantil",
+    education: "Universidad Nacional Mayor de San Marcos",
+    subspecialty: "Enfermedades digestivas pediátricas",
+    cpm: "61489",
+    rne: "38901",
+    image: "/images/medico-pose-3.jpeg",
+    slug: "andrea-flores",
+    gender: "female" as const
   }
 ];
