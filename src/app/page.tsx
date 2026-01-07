@@ -1,6 +1,6 @@
 import WhatsAppButton from "@/components/WhatsAppButton";
 import TestimonialCard from "@/components/TestimonialCard";
-import DoctorCard from "@/components/DoctorCard";
+import DoctorsCarousel from "@/components/DoctorsCarousel";
 import Image from "next/image";
 import Link from "next/link";
 import { testimonials, institutionalData, accreditations, doctors } from "@/lib/data/home";
@@ -458,48 +458,7 @@ export default function Home() {
       </section>
 
       {/* Sección Gastroenterólogos */}
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Nuestros Gastroenterólogos
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Equipo de especialistas con amplia trayectoria en el diagnóstico y tratamiento de enfermedades digestivas.
-            </p>
-          </div>
-
-          {/* Carrusel horizontal con scroll */}
-          <div className="relative">
-            <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
-              {doctors.map((doctor) => (
-                <DoctorCard
-                  key={doctor.id}
-                  name={doctor.name}
-                  role={doctor.role}
-                  specialty={doctor.specialty}
-                  education={doctor.education}
-                  subspecialty={doctor.subspecialty}
-                  cpm={doctor.cpm}
-                  rne={doctor.rne}
-                  image={doctor.image}
-                  slug={doctor.slug}
-                  gender={doctor.gender}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              href="/staff-medico"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary font-medium rounded-md hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer"
-            >
-              Conocer a todo el equipo médico
-            </Link>
-          </div>
-        </div>
-      </section>
+      <DoctorsCarousel doctors={doctors} />
 
       {/* CTA Final */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
