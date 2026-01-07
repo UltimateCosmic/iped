@@ -1,4 +1,4 @@
-﻿// Testimonios reales y creíbles
+// Testimonios reales y creíbles
 export const testimonials = [
   {
     id: 1,
@@ -58,6 +58,7 @@ export const testimonials = [
   }
 ];
 
+// Datos institucionales
 export const institutionalData = {
   title: "Somos una clínica especializada en Gastroenterología en Lima",
   description: "Centro líder en Gastroenterología en Lima, con más de 500 m² dedicados a tu salud digestiva.",
@@ -81,6 +82,7 @@ export const institutionalData = {
   ]
 };
 
+// Acreditaciones
 export const accreditations = [
   { id: 1, name: "Colegio Médico del Perú" },
   { id: 2, name: "Sociedad Peruana de Gastroenterología" },
@@ -89,6 +91,7 @@ export const accreditations = [
   { id: 5, name: "American Gastroenterological Association" }
 ];
 
+// Servicios
 export const services = [
   {
     id: 1,
@@ -134,7 +137,20 @@ export const services = [
   }
 ];
 
-export const doctors = [
+// Médicos con type annotation explícita para gender
+export const doctors: Array<{
+  id: number;
+  name: string;
+  role: string;
+  specialty: string;
+  education: string;
+  subspecialty: string;
+  cpm: string;
+  rne: string;
+  image: string;
+  slug: string;
+  gender: 'male' | 'female';
+}> = [
   {
     id: 1,
     name: "Dr. Luis Enrique Lavado",
@@ -146,7 +162,7 @@ export const doctors = [
     rne: "38393",
     image: "/images/medico-pose-1.jpeg",
     slug: "luis-enrique-lavado",
-    gender: "male" as const
+    gender: "male"
   },
   {
     id: 2,
@@ -159,7 +175,7 @@ export const doctors = [
     rne: "36201",
     image: "/images/medico-pose-2.jpeg",
     slug: "jorge-martinez",
-    gender: "male" as const
+    gender: "male"
   },
   {
     id: 3,
@@ -172,7 +188,7 @@ export const doctors = [
     rne: "39847",
     image: "/images/medico-pose-3.jpeg",
     slug: "carlos-rodriguez",
-    gender: "male" as const
+    gender: "male"
   },
   {
     id: 4,
@@ -185,7 +201,7 @@ export const doctors = [
     rne: "37654",
     image: "/images/medico-pose-2.jpeg",
     slug: "patricia-salazar",
-    gender: "female" as const
+    gender: "female"
   },
   {
     id: 5,
@@ -198,6 +214,14 @@ export const doctors = [
     rne: "38901",
     image: "/images/medico-pose-3.jpeg",
     slug: "andrea-flores",
-    gender: "female" as const
+    gender: "female"
   }
 ];
+
+// Información de contacto para mostrar en el header
+export const contactInfo = {
+  address: 'Av. República de Panamá 1234, Miraflores, Lima',
+  phone: '+51 1 234 5678',
+  // Usa la variable de entorno si está disponible, de lo contrario un número de ejemplo
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+51987654321',
+};

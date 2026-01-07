@@ -51,10 +51,10 @@ export default function DoctorsCarousel({ doctors }: DoctorsCarouselProps) {
 
         {/* Carrusel con controles de navegación */}
         <div className="relative">
-          {/* Botones de navegación para desktop */}
+          {/* Botones de navegación para desktop - más separados */}
           <button
             onClick={() => scrollCarousel('left')}
-            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-12 h-12 items-center justify-center bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200"
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 z-10 w-12 h-12 items-center justify-center bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200"
             aria-label="Ver doctores anteriores"
           >
             <svg className="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +64,7 @@ export default function DoctorsCarousel({ doctors }: DoctorsCarouselProps) {
 
           <button
             onClick={() => scrollCarousel('right')}
-            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-12 h-12 items-center justify-center bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200"
+            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 z-10 w-12 h-12 items-center justify-center bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200"
             aria-label="Ver más doctores"
           >
             <svg className="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ export default function DoctorsCarousel({ doctors }: DoctorsCarouselProps) {
               id="doctors-carousel"
               className="flex gap-6 overflow-x-auto pb-4 px-6 lg:px-0 snap-x snap-mandatory scrollbar-hide scroll-smooth"
             >
-              {doctors.map((doctor) => (
+              {doctors.map((doctor, index) => (
                 <div key={doctor.id} className="snap-start">
                   <DoctorCard
                     name={doctor.name}
@@ -91,6 +91,7 @@ export default function DoctorsCarousel({ doctors }: DoctorsCarouselProps) {
                     image={doctor.image}
                     slug={doctor.slug}
                     gender={doctor.gender}
+                    colorIndex={index}
                   />
                 </div>
               ))}

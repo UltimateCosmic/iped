@@ -15,9 +15,10 @@ interface DoctorCardProps {
   image: string;
   slug: string;
   gender: 'male' | 'female';
+  colorIndex?: number;
 }
 
-export default function DoctorCard({ name, role, specialty, education, subspecialty, cpm, rne }: DoctorCardProps) {
+export default function DoctorCard({ name, role, specialty, education, subspecialty, cpm, rne, colorIndex = 0 }: DoctorCardProps) {
   // Mapeo de doctores a sus imágenes PNG
   const doctorImageMap: { [key: string]: string } = {
     'Dr. Luis Enrique Lavado': '/doctores/doc1.png',
@@ -41,10 +42,21 @@ export default function DoctorCard({ name, role, specialty, education, subspecia
   const doctorPng = doctorImageMap[name] || '/doctores/doc1.png';
   const universityLogo = getUniversityLogo(education);
 
+  // Gradientes sutiles con colores diferentes para cada doctor
+  const gradientColors = [
+    'from-blue-50 via-white to-blue-100',      // Azul suave
+    'from-purple-50 via-white to-purple-100',  // Púrpura suave
+    'from-teal-50 via-white to-teal-100',      // Verde azulado
+    'from-pink-50 via-white to-pink-100',      // Rosa suave
+    'from-amber-50 via-white to-amber-100',    // Ámbar suave
+  ];
+
+  const gradientClass = gradientColors[colorIndex % gradientColors.length];
+
   return (
     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-200 flex flex-col flex-shrink-0 w-[340px]">
       {/* Header con gradiente y foto del doctor */}
-      <div className="relative h-80 bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-hidden">
+      <div className={`relative h-80 bg-gradient-to-br ${gradientClass} overflow-hidden`}>
         <div className="absolute inset-0 flex items-end justify-center">
           <Image
             src={doctorPng}
